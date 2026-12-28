@@ -7,7 +7,7 @@
 //  3) Verilen "Web uygulaması URL"sini sitenizdeki config.js dosyasına yapıştırın.
 // ======================================================================
 
-const ADMIN_SIFRE = 'BURAYA-GUCLU-BIR-SIFRE-YAZIN';
+const ADMIN_SIFRE = 'iclalalper18';
 
 function sayfa_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
