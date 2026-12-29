@@ -51,6 +51,7 @@ main{max-width:1150px;margin:0 auto;padding:22px}
 .shot img{display:none;width:100%;height:auto}.shot.ok img{display:block}.shot.ok .yk{display:none}.shot .yk,.shot.bos{color:var(--mu);font-size:13px}.shot.bos{cursor:default;min-height:60px}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:flex;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}
 .lb figure{margin:0;max-width:100%;max-height:100%;text-align:center}.lb img{max-width:100%;max-height:85vh;border-radius:8px}.lb figcaption{color:#ddd;font-size:13px;margin-top:8px}
+.silw{margin-top:18px}.sil{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px}.sil:hover{background:#fecaca}.sil:disabled{opacity:.6}
 .empty{color:var(--mu);font-size:14px;padding:6px 0}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .chart{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px}
@@ -126,7 +127,14 @@ function detay(m,k){var bk=el('button','back','← Dosyalara dön');bk.onclick=f
     kk.forEach(function(x){var v=rk[x]||{},rw=el('div','row');var sw=el('span','sw');if(!v.dekor&&/^#[0-9a-f]{6}$/i.test(v.renk||''))sw.style.background=v.renk;else sw.style.background='repeating-linear-gradient(45deg,#ddd 0 4px,#fff 4px 8px)';
       rw.appendChild(sw);rw.appendChild(el('span','k',x));var t=v.dekor?v.dekor:((v.renk||'')+(v.doku&&v.doku!=='yok'?' · '+v.doku:''));rw.appendChild(el('span','v',t));c.appendChild(rw)});
     rs.appendChild(c)});
-  d.appendChild(rs);m.appendChild(d)}
+  d.appendChild(rs);
+  var del=el('button','sil','🗑 Bu kişiyi sil');del.onclick=function(){
+    if(del.dataset.k!=='1'){del.dataset.k='1';del.textContent='Emin misiniz? Kişi ve görselleri kalıcı olarak silinecek. Silmek için tekrar tıklayın';return}
+    del.disabled=true;del.textContent='Siliniyor…';
+    fetch(window.KARTELA_API+'?sifre='+encodeURIComponent(pw())+'&sil='+encodeURIComponent(k.id)+'&t='+Date.now()).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.ok){DATA=DATA.filter(function(x){return x.id!==k.id});SEL=null;render()}else{del.disabled=false;del.dataset.k='';del.textContent='Silinemedi, tekrar deneyin'}
+    }).catch(function(){del.disabled=false;del.dataset.k='';del.textContent='Silinemedi, tekrar deneyin'})};
+  var dw=el('div','silw');dw.appendChild(del);d.appendChild(dw);m.appendChild(d)}
 
 var RC={};
 function resim(id,img,box){function koy(d){img.src='data:image/jpeg;base64,'+d;box.classList.add('ok')}
