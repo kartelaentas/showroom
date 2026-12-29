@@ -73,7 +73,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <h1>SANAL SHOWROOM</h1>
   <button class="tab on" data-room="salon">Salon</button>
   <button class="tab" data-room="mutfak">Mutfak</button>
-  <button class="tab" data-room="yatak">Yatak Odası</button>
+  
   <div class="gonder"><div id="gkisi" class="gkisi"></div><input id="gad" placeholder="Adınız" maxlength="60" autocomplete="name"><div class="grow"><input id="gyas" type="number" inputmode="numeric" min="10" max="100" placeholder="Yaş"><select id="gcin"><option value="">Cinsiyet</option><option>Erkek</option><option>Kadın</option></select></div><button id="gbtn">✓ Kartelayı Tamamla</button><p id="gst">Seçimleriniz kaydedilir ve siz değişiklik yaptıkça güncellenir.</p><div id="gadmbox" style="display:none"><a id="gadm" class="gadm" href="admin.html">🔒 Admin Paneli</a><button id="gexp" style="display:none;margin-top:8px;background:#374151">⬇ Site dosyasını indir</button></div></div>
 </nav>
 <main>
@@ -499,7 +499,7 @@ jobs.push(Promise.all([loadImg('mutfak.jpg'),loadImg('mutfak_lab15.png')]).then(
 jobs.push(Promise.all([loadImg('yatak.jpg'),loadImg('yatak_lab6.png')]).then(function(a){setupPhoto2('yatak',a[0],a[1],YRN);R.yatak.cfg={ygard:'mermer'}}));
 Promise.all(jobs).then(function(){$('load').style.display='none';kartUpdate()});
 function modelAdi(kind,v){var L=(XOPTS[kind]||OPTS[kind]||[]);for(var i=0;i<L.length;i++)for(var j=0;j<L[i][1].length;j++)if(L[i][1][j][0]===v)return L[i][1][j][1];return v==='stok'||v==='klasik'?'Orijinal':v}
-var ODA={salon:'Salon',mutfak:'Mutfak',yatak:'Yatak Odası'},KNM={};Object.keys(KIND).forEach(function(n){KNM[KIND[n][0]]=n});
+var ODA={salon:'Salon',mutfak:'Mutfak'},KNM={};Object.keys(KIND).forEach(function(n){KNM[KIND[n][0]]=n});
 window.__ozet=function(){return ozet()};function ozet(){var o={};Object.keys(ODA).forEach(function(k){var r=R[k];if(!r)return;var names=r.rn||RN,md={},rk={};
   Object.keys(r.cfg||{}).forEach(function(kind){md[KNM[kind]||kind]=modelAdi(kind,r.cfg[kind])});
   Object.keys(r.st).forEach(function(id){var s=r.st[id];rk[names[id]||('Bölge '+id)]={renk:s.c,doku:s.d?null:s.t,dekor:s.d&&DEC[s.d]?DEC[s.d].name:null}});

@@ -114,7 +114,8 @@ function detay(m,k){var bk=el('button','back','← Dosyalara dön');bk.onclick=f
   var dk2=dok(k);d.appendChild(el('div','dt','🎨 Doku kartelası kullandı mı: '+(dk2||'—')));d.appendChild(el('div','dt',' Son güncelleme: '+fmt(k.guncelleme)));
   var rs=el('div','rooms');var S=k.secimler||{};
   var GR=k.gorseller||{};
-  ['Salon','Mutfak','Yatak Odası'].forEach(function(o){var r=S[o]||{},c=el('div','room');c.appendChild(el('h3',null,o));
+  var YO=S['Yatak Odası']||{};var odalar=['Salon','Mutfak'].concat((GR['Yatak Odası']||Object.keys(YO.renkler||{}).length)?['Yatak Odası']:[]);
+  odalar.forEach(function(o){var r=S[o]||{},c=el('div','room');c.appendChild(el('h3',null,o));
     if(GR[o]){var sh=el('div','shot');var im=el('img');im.alt=o;sh.appendChild(el('span','yk','Görsel yükleniyor…'));sh.appendChild(im);c.appendChild(sh);resim(GR[o],im,sh);sh.onclick=function(){if(im.src)buyut(im.src,k.ad+' · '+o)}}
     else c.appendChild(el('div','shot bos','Görsel yok'));
     c.appendChild(el('h4',null,'Seçilen modeller'));var md=r.modeller||{},mk=Object.keys(md);
